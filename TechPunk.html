@@ -2,1042 +2,731 @@
 <html lang="es-AR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechPunk · Formosa · Ñane Ñe'ẽ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,400;1,300;1,600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="TechPunk: manifiesto personal de Susan. Tecnología, activismo y música electrónica desde Formosa, Argentina.">
+  <meta name="theme-color" content="#07080d">
+  <title>TechPunk · Formosa · Manifiesto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Exo+2:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
     :root {
-      --negro: #080a08;
-      --verde: #00ff6a;
-      --rosa:  #ff2d78;
-      --cyan:  #00e5ff;
-      --crema: #f0e8d8;
-      --gris:  #1a1d1a;
-      --gris2: #2a2e2a;
-      --texto: #c8d4c0;
-      --acento: #ffcc00;
+      --fondo: #07080d;
+      --panel: #0d1019;
+      --cian: #19f4ff;
+      --magenta: #ff2bd6;
+      --sol: #ffe14d;
+      --texto: #c6d4e6;
+      --claro: #eef6ff;
+      --apagado: #8493a8;
+      --display: 'Orbitron', 'Eurostile', 'Arial Black', sans-serif;
+      --cuerpo: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+      --mono: 'Share Tech Mono', 'Courier New', monospace;
+      --bpm: 0.4839s; /* 124 BPM */
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--negro);
+      background: var(--fondo);
       color: var(--texto);
-      font-family: 'Space Mono', monospace;
-      line-height: 1.7;
+      font-family: var(--cuerpo);
+      font-size: 1.12rem;
+      line-height: 1.65;
       overflow-x: hidden;
-      cursor: crosshair;
     }
 
-    /* ─── FONDO RUIDO ─── */
+    /* rejilla "matrix" del diseño original */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background-image:
-        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,106,0.015) 2px, rgba(0,255,106,0.015) 4px),
-        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,45,120,0.02) 60px, rgba(255,45,120,0.02) 61px);
       pointer-events: none;
-      z-index: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(25, 244, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 43, 214, 0.035) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
 
-    /* ─── SCANLINE ANIMADO ─── */
+    /* líneas de escaneo */
     body::after {
       content: "";
       position: fixed;
-      top: -100%;
-      left: 0;
-      width: 100%;
-      height: 40%;
-      background: linear-gradient(to bottom, transparent, rgba(0,255,106,0.03) 50%, transparent);
-      animation: scan 8s linear infinite;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      background: linear-gradient(to bottom, transparent 50%, rgba(25, 244, 255, 0.03) 50%);
+      background-size: 100% 4px;
+    }
+
+    a:focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--cian);
+      color: var(--fondo);
+      font-family: var(--mono);
+      padding: 0.6rem 1rem;
+      z-index: 100;
+    }
+    .skip:focus { left: 0; }
+
+    .contenedor {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 clamp(1.1rem, 4vw, 2rem);
+    }
+
+    /* ───────── HERO ───────── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: clamp(2rem, 6vh, 4rem) 0 clamp(11rem, 36vh, 18rem);
+      overflow: hidden;
+    }
+    .hero-contenido { position: relative; z-index: 2; width: 100%; }
+
+    /* escena retrowave: sol + piso en perspectiva */
+    .escena {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: min(50vh, 27rem);
       pointer-events: none;
       z-index: 1;
+      overflow: hidden;
     }
-
-    @keyframes scan {
-      0%   { top: -40%; }
-      100% { top: 110%; }
+    .escena::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 62%, rgba(255, 43, 214, 0.28), transparent 62%);
     }
-
-    /* ─── LAYOUT ─── */
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 2;
+    .sol {
+      position: absolute;
+      right: 7vw;
+      bottom: calc(38% - min(13vmin, 6.5rem));
+      width: min(26vmin, 13rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, var(--sol) 0%, #ff9a5c 40%, var(--magenta) 80%);
+      box-shadow: 0 0 4rem 0.5rem rgba(255, 43, 214, 0.45);
     }
-
-    /* ─── HEADER / HERO ─── */
-    header {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 4rem 1.5rem 2rem;
-      position: relative;
-      border-bottom: 1px solid rgba(0,255,106,0.15);
+    .sol::after {
+      content: "";
+      position: absolute;
+      inset: 48% 0 0 0;
+      background: repeating-linear-gradient(to bottom, transparent 0 7px, var(--fondo) 7px 11px);
     }
-
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      width: 100%;
+    .piso {
+      position: absolute;
+      left: -70%;
+      right: -70%;
+      top: 62%;
+      height: 260%;
+      background-color: var(--fondo);
+      background-image:
+        linear-gradient(rgba(255, 43, 214, 0.95) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255, 43, 214, 0.95) 2px, transparent 2px);
+      background-size: 72px 72px;
+      transform: perspective(380px) rotateX(72deg);
+      transform-origin: 50% 0;
+      border-top: 2px solid var(--cian);
+      box-shadow: 0 -0.2rem 2.2rem var(--cian);
+      animation: avanza 1.3s linear infinite;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
     }
+    @keyframes avanza { to { background-position: 0 72px; } }
 
-    .coordenadas {
-      font-size: 0.65rem;
-      color: var(--rosa);
-      letter-spacing: 4px;
+    .meta {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeup 0.8s 0.2s forwards;
+      color: var(--cian);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.6rem;
+      align-items: center;
+    }
+    .meta .live { color: var(--magenta); display: inline-flex; align-items: center; gap: 0.55rem; }
+    .pulso {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--magenta);
+      animation: kick var(--bpm) ease-out infinite;
+    }
+    @keyframes kick {
+      0%   { box-shadow: 0 0 0 0 rgba(255, 43, 214, 0.8); }
+      100% { box-shadow: 0 0 0 0.8rem rgba(255, 43, 214, 0); }
     }
 
-    h1.titulo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(4rem, 12vw, 10rem);
-      line-height: 0.9;
-      letter-spacing: -2px;
-      color: var(--crema);
-      margin-bottom: 0.5rem;
-      opacity: 0;
-      animation: fadeup 0.8s 0.4s forwards;
-      position: relative;
+    .titulo {
+      font-family: var(--display);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      font-size: clamp(3.4rem, 15vw, 9.5rem);
+      color: var(--cian);
+      margin: 1.4rem 0 1.2rem;
+      text-shadow:
+        0 0 0.06em var(--cian),
+        0 0 0.35em rgba(255, 43, 214, 0.9),
+        0.045em 0.045em 0 var(--magenta);
+      animation: glitch 3.2s infinite;
+    }
+    @keyframes glitch {
+      0%, 91%, 100% { transform: none; }
+      92% { transform: skew(3deg, 1deg); text-shadow: 0.08em 0.03em 0 var(--magenta), -0.08em -0.03em 0 var(--cian); }
+      94% { transform: skew(-4deg, -1deg); text-shadow: -0.06em 0.09em 0 var(--magenta), 0.06em -0.09em 0 var(--cian); }
+      96% { transform: skew(0deg, 0deg); text-shadow: 0.03em -0.06em 0 var(--magenta), -0.03em 0.06em 0 var(--cian); }
     }
 
-    h1.titulo .glitch-layer {
-      position: absolute;
-      top: 0; left: 0;
-      color: var(--rosa);
-      clip-path: inset(30% 0 50% 0);
-      animation: glitch-move 4s infinite;
-      opacity: 0.7;
-      pointer-events: none;
+    .lema {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: clamp(0.85rem, 1.7vw, 1.1rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a8fbff;
+      border-left: 4px solid var(--cian);
+      padding: 0.35rem 1rem;
+      background: linear-gradient(90deg, rgba(25, 244, 255, 0.12), transparent);
     }
 
-    h1.titulo .glitch-layer2 {
-      position: absolute;
-      top: 0; left: 0;
-      color: var(--cyan);
-      clip-path: inset(60% 0 10% 0);
-      animation: glitch-move 4s 0.15s infinite reverse;
-      opacity: 0.5;
-      pointer-events: none;
-    }
-
-    @keyframes glitch-move {
-      0%, 94%, 100% { transform: translate(0); clip-path: inset(30% 0 50% 0); }
-      95% { transform: translate(-4px, 2px); clip-path: inset(20% 0 60% 0); }
-      96% { transform: translate(3px, -1px); clip-path: inset(50% 0 20% 0); }
-      97% { transform: translate(-2px, 3px); clip-path: inset(40% 0 40% 0); }
-    }
-
-    .subtitulo-hero {
-      font-family: 'Crimson Pro', serif;
+    .intro {
+      max-width: 36rem;
+      margin-top: 1.6rem;
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
       font-style: italic;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      color: var(--verde);
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeup 0.8s 0.6s forwards;
+      line-height: 1.5;
+      color: var(--claro);
+      border-left: 3px solid var(--magenta);
+      padding-left: 1.1rem;
     }
 
-    .barra-identidad {
+    .tags {
+      list-style: none;
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 3rem;
-      opacity: 0;
-      animation: fadeup 0.8s 0.8s forwards;
+      margin-top: 1.6rem;
     }
-
-    .tag {
-      font-size: 0.65rem;
-      letter-spacing: 3px;
+    .tags li {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 0.25rem 0.75rem;
-      border: 1px solid;
-      border-radius: 0;
+      color: var(--cian);
+      border: 1px solid var(--cian);
+      padding: 0.2rem 0.7rem;
+      box-shadow: 0 0 0.7rem rgba(25, 244, 255, 0.25);
     }
-    .tag-verde  { border-color: var(--verde); color: var(--verde); }
-    .tag-rosa   { border-color: var(--rosa);  color: var(--rosa);  }
-    .tag-cyan   { border-color: var(--cyan);  color: var(--cyan);  }
-    .tag-acento { border-color: var(--acento); color: var(--acento); }
-
-    .manifiesto-intro {
-      max-width: 600px;
-      font-family: 'Crimson Pro', serif;
-      font-size: 1.15rem;
-      color: var(--crema);
-      line-height: 1.8;
-      border-left: 3px solid var(--rosa);
-      padding-left: 1.5rem;
-      opacity: 0;
-      animation: fadeup 0.8s 1s forwards;
+    .tags li:nth-child(even) {
+      color: var(--magenta);
+      border-color: var(--magenta);
+      box-shadow: 0 0 0.7rem rgba(255, 43, 214, 0.3);
     }
 
-    .manifiesto-intro strong {
-      color: var(--verde);
-      font-style: italic;
-    }
-
-    @keyframes fadeup {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ─── NÚMERO DE SERIE / DECO ─── */
-    .deco-numero {
-      position: absolute;
-      right: 2rem;
-      bottom: 3rem;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 12rem;
-      color: rgba(255,45,120,0.05);
-      line-height: 1;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    /* ─── SECCIONES ─── */
-    section {
-      padding: 5rem 0;
-      border-bottom: 1px solid rgba(0,255,106,0.1);
+    /* ───────── CINTA ───────── */
+    .cinta {
+      border-block: 1px solid rgba(25, 244, 255, 0.4);
+      background: rgba(25, 244, 255, 0.06);
+      overflow: hidden;
       position: relative;
       z-index: 2;
     }
-
-    .sec-label {
-      font-size: 0.6rem;
-      letter-spacing: 5px;
+    .cinta-track { display: flex; width: max-content; animation: cinta 45s linear infinite; }
+    .cinta span {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--rosa);
-      margin-bottom: 1rem;
-      display: block;
+      color: var(--cian);
+      text-shadow: 0 0 0.5rem rgba(25, 244, 255, 0.7);
+      padding: 0.55rem 0;
+      white-space: nowrap;
+    }
+    @keyframes cinta { to { transform: translateX(-50%); } }
+
+    /* ───────── SECCIONES ───────── */
+    .sec { padding-top: clamp(4rem, 10vw, 7rem); }
+
+    .label {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--apagado);
+      margin-bottom: 0.7rem;
     }
 
-    h2.sec-titulo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      color: var(--crema);
-      line-height: 1;
+    .sec h2 {
+      font-family: var(--display);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: clamp(1.6rem, 4.6vw, 2.8rem);
+      line-height: 1.1;
+      color: var(--magenta);
+      display: inline-block;
+      border-bottom: 2px solid var(--magenta);
+      padding-bottom: 0.35rem;
       margin-bottom: 2rem;
-      letter-spacing: 1px;
+      text-shadow: 0 0 0.6rem var(--magenta);
     }
+    .sec h2 em { font-style: normal; color: var(--cian); text-shadow: 0 0 0.6rem var(--cian); }
 
-    h2.sec-titulo span {
-      color: var(--verde);
+    .panel {
+      position: relative;
+      background: rgba(13, 16, 25, 0.86);
+      border: 1px solid rgba(25, 244, 255, 0.3);
+      box-shadow: 0 0 2rem rgba(255, 43, 214, 0.12), inset 0 0 2rem rgba(25, 244, 255, 0.04);
+      padding: clamp(1.25rem, 3vw, 2rem);
     }
+    .panel::before, .panel::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--magenta);
+    }
+    .panel::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+    .panel::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
 
-    /* ─── SECCIÓN: QUIEN SOY ─── */
-    .quien-grid {
+    /* ───────── QUIÉN SOY ───────── */
+    .quien {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: clamp(1.8rem, 4vw, 3.5rem);
       align-items: start;
     }
-
-    @media (max-width: 640px) {
-      .quien-grid { grid-template-columns: 1fr; }
-    }
-
-    .quien-texto p {
-      font-family: 'Crimson Pro', serif;
-      font-size: 1.15rem;
-      color: var(--crema);
-      margin-bottom: 1.2rem;
-      line-height: 1.9;
-    }
-
-    .quien-texto p em {
-      color: var(--verde);
+    .quien p { margin-bottom: 1.1rem; }
+    .quien .lead {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
       font-style: italic;
+      line-height: 1.25;
+      color: var(--claro);
     }
+    .quien .lead b { font-style: normal; color: var(--magenta); text-shadow: 0 0 0.6rem rgba(255, 43, 214, 0.7); }
 
-    .quien-texto p .highlight {
-      color: var(--rosa);
-      font-weight: 600;
-    }
-
-    .ficha {
-      background: var(--gris);
-      border: 1px solid rgba(0,255,106,0.2);
-      padding: 1.5rem;
-      font-size: 0.75rem;
-    }
-
-    .ficha-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.5rem 0;
-      border-bottom: 1px solid rgba(0,255,106,0.1);
-      gap: 1rem;
-    }
-
-    .ficha-row:last-child { border-bottom: none; }
-
-    .ficha-key {
-      color: var(--rosa);
-      letter-spacing: 2px;
+    .carnet h3 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .ficha-val {
-      color: var(--cyan);
-      text-align: right;
-    }
-
-    /* ─── MANIFIESTO ─── */
-    .manifiesto-bloque {
-      background: var(--gris);
-      border-left: 4px solid var(--verde);
-      padding: 2.5rem 2rem;
-      margin: 2rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .manifiesto-bloque::before {
-      content: "//";
-      position: absolute;
-      top: 1rem;
-      right: 1.5rem;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 4rem;
-      color: rgba(0,255,106,0.06);
-      pointer-events: none;
-    }
-
-    .manifiesto-bloque p {
-      font-family: 'Crimson Pro', serif;
-      font-style: italic;
-      font-size: 1.25rem;
-      color: var(--crema);
-      line-height: 2;
+      color: var(--cian);
+      text-shadow: 0 0 0.5rem rgba(25, 244, 255, 0.6);
       margin-bottom: 1rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px dashed rgba(25, 244, 255, 0.4);
     }
-
-    .manifiesto-bloque p:last-child { margin-bottom: 0; }
-
-    .manifiesto-bloque strong {
-      color: var(--verde);
-      font-style: normal;
-    }
-
-    .manifiesto-bloque .linea-punk {
-      color: var(--rosa);
-      font-style: normal;
-      font-weight: 600;
-    }
-
-    /* ─── PROYECTOS ─── */
-    .proyectos-grid {
+    .carnet dl {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .proyecto-card {
-      background: var(--gris);
-      border: 1px solid rgba(0,229,255,0.15);
-      padding: 1.5rem;
-      transition: border-color 0.2s, transform 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .proyecto-card::after {
-      content: "";
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0%;
-      height: 2px;
-      background: var(--verde);
-      transition: width 0.3s ease;
-    }
-
-    .proyecto-card:hover {
-      border-color: var(--verde);
-      transform: translateY(-3px);
-    }
-
-    .proyecto-card:hover::after {
-      width: 100%;
-    }
-
-    .proyecto-tipo {
-      font-size: 0.6rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--rosa);
-      margin-bottom: 0.75rem;
-    }
-
-    .proyecto-card h3 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.6rem;
-      color: var(--crema);
-      margin-bottom: 0.5rem;
-      letter-spacing: 1px;
-    }
-
-    .proyecto-card p {
-      font-size: 0.82rem;
-      color: #8a9a88;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-
-    .proyecto-link {
-      font-size: 0.7rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(0,229,255,0.3);
-      transition: color 0.2s, border-color 0.2s;
-    }
-
-    .proyecto-link:hover {
-      color: var(--verde);
-      border-color: var(--verde);
-    }
-
-    /* ─── DJ / MÚSICA ─── */
-    .sets-lista {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      margin-top: 2rem;
-    }
-
-    .set-item {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 1rem;
-      padding: 1rem 1.25rem;
-      background: var(--gris);
-      border-left: 2px solid transparent;
-      transition: border-color 0.2s, background 0.2s;
-      align-items: center;
-    }
-
-    .set-item:hover {
-      border-left-color: var(--rosa);
-      background: var(--gris2);
-    }
-
-    .set-nombre {
+      grid-template-columns: auto 1fr;
+      gap: 0.6rem 1rem;
+      font-family: var(--mono);
       font-size: 0.9rem;
-      color: var(--crema);
     }
+    .carnet dt { color: var(--magenta); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; padding-top: 0.12rem; }
+    .carnet dd { color: var(--claro); }
 
-    .set-genero {
-      font-size: 0.65rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--verde);
-    }
-
-    .set-bpm {
-      font-size: 0.75rem;
-      color: var(--rosa);
-      text-align: right;
-    }
-
-    .bpm-bar {
-      height: 2px;
-      background: rgba(255,45,120,0.2);
-      margin-top: 4px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .bpm-bar::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0;
-      height: 100%;
-      background: var(--rosa);
-      animation: pulso 1s ease-in-out infinite alternate;
-    }
-
-    @keyframes pulso {
-      from { opacity: 0.4; }
-      to   { opacity: 1; }
-    }
-
-    .set-item:nth-child(1) .bpm-bar::after { width: 85%; }
-    .set-item:nth-child(2) .bpm-bar::after { width: 92%; }
-    .set-item:nth-child(3) .bpm-bar::after { width: 78%; }
-    .set-item:nth-child(4) .bpm-bar::after { width: 96%; }
-
-    /* ─── CONTEXTO FORMOSA ─── */
-    .contexto-box {
-      background: linear-gradient(135deg, rgba(255,45,120,0.05), rgba(0,255,106,0.05));
-      border: 1px solid rgba(255,45,120,0.2);
-      padding: 2rem;
-      margin: 2rem 0;
-    }
-
-    .contexto-cita {
-      font-family: 'Crimson Pro', serif;
-      font-style: italic;
-      font-size: 1.4rem;
-      color: var(--crema);
-      line-height: 1.7;
-      margin-bottom: 1rem;
-    }
-
-    .contexto-cita .acento { color: var(--acento); }
-
-    .contexto-data {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      margin-top: 1.5rem;
-    }
-
-    .dato {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .dato-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.5rem;
-      color: var(--rosa);
-      line-height: 1;
-    }
-
-    .dato-desc {
-      font-size: 0.65rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #6a7a68;
-    }
-
-    /* ─── CONEXIÓN ─── */
-    .conexion-grid {
+    /* ───────── MANIFIESTO ───────── */
+    .tesis { list-style: none; }
+    .tesis li {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-top: 2rem;
+      grid-template-columns: clamp(3.4rem, 9vw, 5rem) 1fr;
+      gap: clamp(0.8rem, 2vw, 1.4rem);
+      align-items: baseline;
+      padding: 1.15rem 0;
+      border-bottom: 1px dashed rgba(25, 244, 255, 0.28);
+    }
+    .tesis li:first-child { border-top: 1px dashed rgba(25, 244, 255, 0.28); }
+    .tesis .n {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--magenta);
+      text-shadow: 0 0 0.7rem var(--magenta);
+    }
+    .tesis p {
+      font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+      line-height: 1.35;
+      color: var(--claro);
+    }
+    .tesis p strong { color: var(--cian); font-weight: 700; text-shadow: 0 0 0.5rem rgba(25, 244, 255, 0.5); }
+
+    /* ───────── CABINA ───────── */
+    .cabina {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+    }
+    .bpm .num {
+      display: block;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      line-height: 1;
+      color: var(--cian);
+      text-shadow: 0 0 0.4em rgba(25, 244, 255, 0.8);
+    }
+    .bpm small {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--magenta);
+    }
+    .eq { display: flex; align-items: flex-end; gap: 0.28rem; height: 4rem; margin-top: 1.1rem; }
+    .eq i {
+      flex: 1;
+      max-width: 0.75rem;
+      height: 100%;
+      background: linear-gradient(to top, var(--cian), var(--magenta));
+      box-shadow: 0 0 0.5rem rgba(255, 43, 214, 0.5);
+      transform-origin: bottom;
+      animation: eq calc(var(--bpm) * 2) ease-in-out infinite alternate;
+      animation-delay: calc(var(--i) * -0.09s);
+    }
+    @keyframes eq { from { transform: scaleY(0.15); } to { transform: scaleY(1); } }
+    .cabina p:not(.label) {
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      line-height: 1.45;
+      font-style: italic;
+      color: var(--claro);
     }
 
-    .conexion-item {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 1rem;
-      background: var(--gris);
-      border: 1px solid rgba(0,229,255,0.1);
-      text-decoration: none;
-      color: var(--texto);
-      transition: all 0.2s;
+    /* ───────── PROYECTOS ───────── */
+    .sec-intro {
+      max-width: 38rem;
+      margin: -0.8rem 0 2rem;
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      font-style: italic;
+      color: var(--claro);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: 1.6rem;
+    }
+    .card { display: flex; flex-direction: column; gap: 0.75rem; transition: transform 0.15s, box-shadow 0.15s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 0 2.4rem rgba(25, 244, 255, 0.28); }
+    .card .estado {
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      border: 1px solid var(--magenta);
+      padding: 0.15rem 0.6rem;
+    }
+    .card h3 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: var(--cian);
+      text-shadow: 0 0 0.6rem rgba(25, 244, 255, 0.55);
+      overflow-wrap: anywhere;
+    }
+    .card .sub {
+      font-family: var(--mono);
       font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--apagado);
+      margin-top: -0.35rem;
     }
-
-    .conexion-item:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: rgba(0,229,255,0.05);
+    .card p { flex: 1; font-size: 1.05rem; line-height: 1.55; color: var(--texto); }
+    .card a {
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--claro);
+      text-decoration: none;
+      border-bottom: 2px solid var(--magenta);
+      padding-bottom: 0.1rem;
     }
+    .card a:hover { color: var(--magenta); }
 
-    .conexion-icon {
-      width: 32px;
-      height: 32px;
-      border: 1px solid currentColor;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      flex-shrink: 0;
-      letter-spacing: 0;
-    }
-
-    /* ─── BOTÓN ─── */
+    /* ───────── CONTACTO ───────── */
+    .contacto { text-align: center; padding-bottom: clamp(3rem, 8vw, 5rem); }
+    .contacto p:not(.label) { max-width: 32rem; margin: 0 auto; color: var(--claro); }
     .btn {
       display: inline-block;
-      padding: 0.75rem 2rem;
-      border: 2px solid var(--verde);
-      color: var(--verde);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 3px;
+      margin-top: 1.75rem;
+      font-family: var(--mono);
+      font-size: 1rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       text-decoration: none;
-      background: transparent;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-      margin-top: 1.5rem;
-      display: inline-block;
+      color: var(--cian);
+      border: 2px solid var(--cian);
+      padding: 0.8rem 1.8rem;
+      box-shadow: 0 0 1rem rgba(25, 244, 255, 0.35), inset 0 0 1rem rgba(25, 244, 255, 0.1);
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-
     .btn:hover {
-      background: var(--verde);
-      color: var(--negro);
+      background: var(--cian);
+      color: var(--fondo);
+      border-color: var(--magenta);
+      box-shadow: 0 0 1.6rem var(--magenta);
     }
-
-    /* ─── FOOTER ─── */
-    footer {
-      padding: 3rem 0 2rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
+    .redes {
+      list-style: none;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
       flex-wrap: wrap;
-      gap: 1rem;
+      justify-content: center;
+      gap: 0.6rem 1.8rem;
+      margin-top: 2.2rem;
     }
-
-    .footer-firma {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3rem;
-      color: rgba(240,232,216,0.08);
-      line-height: 1;
-      user-select: none;
-    }
-
-    .footer-copy {
-      font-size: 0.65rem;
-      color: #3a4a38;
-      letter-spacing: 2px;
+    .redes a {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      color: var(--magenta);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--magenta);
+    }
+    .redes a:hover { color: var(--cian); border-bottom: 1px solid var(--cian); text-shadow: 0 0 0.5rem var(--cian); }
+
+    footer {
+      border-top: 1px solid rgba(25, 244, 255, 0.2);
+      padding: 2rem clamp(1.1rem, 4vw, 2rem) 3rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--apagado);
+    }
+    footer p + p { margin-top: 0.4rem; }
+
+    /* ───────── RESPONSIVE ───────── */
+    @media (max-width: 760px) {
+      .quien, .cabina { grid-template-columns: 1fr; }
+      .sol { right: 50%; transform: translateX(50%); }
     }
 
-    /* ─── LÍNEA HORIZONTAL DECO ─── */
-    .hr-deco {
-      border: none;
-      border-top: 1px solid rgba(0,255,106,0.12);
-      margin: 1.5rem 0;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 640px) {
-      .set-item { grid-template-columns: 1fr 1fr; }
-      .set-bpm  { display: none; }
-      .deco-numero { font-size: 6rem; }
-    }
-    /* ─── GUARANÍ ─── */
-    .gua {
-      color: var(--acento);
-      font-style: italic;
-      border-bottom: 1px dotted var(--acento);
-      cursor: help;
-      position: relative;
-    }
-
-    .gua::after {
-      content: attr(data-trad);
-      position: absolute;
-      bottom: 110%;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--gris2);
-      border: 1px solid var(--acento);
-      color: var(--crema);
-      font-size: 0.65rem;
-      font-style: normal;
-      letter-spacing: 1px;
-      padding: 0.3rem 0.6rem;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 10;
-    }
-
-    .gua:hover::after {
-      opacity: 1;
-    }
-
-    /* ─── LÍNEA GUARANÍ HEADER ─── */
-    .guarani-deco {
-      font-family: 'Crimson Pro', serif;
-      font-style: italic;
-      font-size: 0.8rem;
-      color: rgba(255,204,0,0.4);
-      letter-spacing: 3px;
-      margin-top: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
   </style>
 </head>
 <body>
+  <a class="skip" href="#manifiesto">Saltar al manifiesto</a>
 
-<!-- ══════════════════ HERO ══════════════════ -->
-<header>
-  <div class="header-inner">
-    <span class="coordenadas">26°11′S 58°10′O · Formosa · Ñande Retã · Nodo activo</span>
-
-    <h1 class="titulo">
-      TECH<br>PUNK
-      <span class="glitch-layer" aria-hidden="true">TECH<br>PUNK</span>
-      <span class="glitch-layer2" aria-hidden="true">TECH<br>PUNK</span>
-    </h1>
-
-    <p class="subtitulo-hero">
-      tecnología como acto político · <span lang="gn">ñande rekove</span> como sistema operativo
-    </p>
-
-    <p class="guarani-deco">ñane ñe'ẽ · nuestra palabra · nuestra voz</p>
-
-    <div class="barra-identidad">
-      <span class="tag tag-verde">queer</span>
-      <span class="tag tag-rosa">dj</span>
-      <span class="tag tag-cyan">hacker</span>
-      <span class="tag tag-acento">formosa</span>
-      <span class="tag tag-verde">house music</span>
-      <span class="tag tag-rosa">resistencia</span>
-      <span class="tag tag-cyan">código abierto</span>
-      <span class="tag tag-acento" lang="gn">ñande retã</span>
+  <!-- ═════════ HERO ═════════ -->
+  <header class="hero">
+    <div class="escena" aria-hidden="true">
+      <div class="sol"></div>
+      <div class="piso"></div>
     </div>
 
-    <p class="manifiesto-intro">
-      Desde el <strong>norte profundo de Argentina</strong>, tierra de
-      <span class="gua" data-trad="nuestra gente / nuestro pueblo">ñande</span>,
-      donde el calor pesa tanto como la deuda y la fibra óptica llega tarde o no llega,
-      elegimos el punk no como nostalgia sino como <strong>método</strong>.
-      Resistir con circuitos. Crear con lo que sobra.
-      Existir en los márgenes —
-      <span class="gua" data-trad="como el monte: resistente, vivo">ko'ãga</span> —
-      y desde ahí <strong>reescribir el sistema</strong>.
-    </p>
-  </div>
-  <div class="deco-numero" aria-hidden="true">01</div>
-</header>
-
-<!-- ══════════════════ QUIEN SOY ══════════════════ -->
-<section>
-  <div class="wrap">
-    <span class="sec-label">// archivo personal</span>
-    <h2 class="sec-titulo">quien_<span>soy</span></h2>
-
-    <div class="quien-grid">
-      <div class="quien-texto">
-        <p>
-          Soy <em>Susan</em>, ingeniera de software de día,
-          <span class="highlight">DJ queer</span> de noche
-          y piquetera digital todo el tiempo.
-        </p>
-        <p>
-          Nací y vivo en Formosa —
-          <span class="gua" data-trad="nuestra tierra, tierra propia">ñande retã</span> —
-          una provincia que el mapa federal olvida pero que
-          <em>no se deja olvidar</em>. Acá aprendí que la tecnología
-          también puede ser una forma de corte de ruta.
-        </p>
-        <p>
-          Me inspira el House de Chicago — esa música que nació
-          en comunidades negras y queer, rechazada por el mainstream,
-          y que terminó siendo la base de toda la electrónica que vino después.
-          <em>Eso es punk para mí.</em> Como el
-          <span class="gua" data-trad="monte, selva: espacio de vida y resistencia">ka'aguy</span>
-          formoseño: lo que persiste cuando todo lo demás se seca.
-        </p>
-        <p>
-          Este sitio es mi nodo en la red. Mis proyectos, mis sets,
-          mis manifiestos. Todo copyleft, todo compartible.
-          <span class="gua" data-trad="para todos, para todas, para todes">para ñande</span>.
-        </p>
-      </div>
-
-      <div>
-        <div class="ficha">
-          <div class="ficha-row">
-            <span class="ficha-key">nombre</span>
-            <span class="ficha-val">Susan</span>
-          </div>
-          <div class="ficha-row">
-            <span class="ficha-key">ubicación</span>
-            <span class="ficha-val" lang="gn">Formosa · Ñande Retã</span>
-          </div>
-          <div class="ficha-row">
-            <span class="ficha-key">identidad</span>
-            <span class="ficha-val">queer · elle/ella</span>
-          </div>
-          <div class="ficha-row">
-            <span class="ficha-key">lenguas</span>
-            <span class="ficha-val">castellano · guaraní</span>
-          </div>
-          <div class="ficha-row">
-            <span class="ficha-key">stack</span>
-            <span class="ficha-val">Linux · Python · DIY</span>
-          </div>
-          <div class="ficha-row">
-            <span class="ficha-key">géneros</span>
-            <span class="ficha-val">House · Techno · Afro</span>
-          </div>
-          <div class="ficha-row">
-            <span class="ficha-key">BPM</span>
-            <span class="ficha-val">120 – 135</span>
-          </div>
-          <div class="ficha-row">
-            <span class="ficha-key">estado</span>
-            <span class="ficha-val" style="color: var(--verde);">● activa</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════ MANIFIESTO ══════════════════ -->
-<section>
-  <div class="wrap">
-    <span class="sec-label">// texto fundacional</span>
-    <h2 class="sec-titulo">el_<span>manifiesto</span></h2>
-
-    <div class="manifiesto-bloque">
-      <p>
-        <strong>Ser punk en Formosa no es una metáfora.</strong>
-        Es vivir en una economía donde el ajuste siempre lo paga el mismo —
-        el del norte, el queer, el
-        <span class="gua" data-trad="el que no tiene / el desposeído">nda iporiahúi</span> —
-        y aun así <span class="linea-punk">elegir crear</span>.
+    <div class="hero-contenido contenedor">
+      <p class="meta">
+        <span>Formosa, Argentina</span>
+        <span>26°11′S 58°10′O</span>
+        <span class="live"><i class="pulso" aria-hidden="true"></i>nodo activo</span>
       </p>
-      <p>
-        El neoliberalismo nos vendió que la tecnología es progreso.
-        Nosotras sabemos que <strong>la tecnología es política</strong>.
-        Cada router viejo que convertimos en nodo mesh,
-        cada línea de código que abrimos al público,
-        cada set que ponemos en un galpón sin sponsoreo:
-        <span class="linea-punk">eso es resistencia material</span>.
-        <span class="gua" data-trad="así, de esta manera, con esto">ko'ãga ojejapo</span>.
+
+      <h1 class="titulo">Tech<br>Punk</h1>
+
+      <p class="intro">
+        DJ, queer y activista desde Formosa. Mezclo tecnología, house y derechos para que el futuro se arme entre todes, sin pedir permiso y con muy buen beat.
       </p>
-      <p>
-        La disidencia sexual y la disidencia tecnológica
-        nacen del mismo lugar:
-        <strong>el rechazo a que otros definan cómo tenés que existir</strong>.
-        El guaraní sobrevivió siglos de silenciamiento colonial.
-        El House sobrevivió el rechazo de la industria.
-        Las personas queer sobrevivimos lo que ya sabemos.
-        <span class="gua" data-trad="nosotres somos / existimos">ñande ikóva</span> —
-        y eso solo ya es un acto político.
-      </p>
-      <p>
-        <span class="gua" data-trad="hacelo vos / vos podés">Rejapova</span>.
-        Compartilo.
-        <strong>No le pidas permiso a nadie.</strong>
-      </p>
+
+      <ul class="tags" aria-label="Etiquetas">
+        <li>techpunk</li>
+        <li>queer</li>
+        <li>feminista</li>
+        <li>activista</li>
+        <li>dj</li>
+        <li>house</li>
+        <li>formosa</li>
+        <li>diy</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta-track">
+      <span>✦ techpunk ✦ formosa ✦ código abierto ✦ copyleft ✦ house ✦ techpunk ✦ formosa ✦ código abierto ✦ copyleft ✦ house&nbsp;</span>
+      <span>✦ techpunk ✦ formosa ✦ código abierto ✦ copyleft ✦ house ✦ techpunk ✦ formosa ✦ código abierto ✦ copyleft ✦ house&nbsp;</span>
     </div>
   </div>
-</section>
 
-<!-- ══════════════════ CONTEXTO FORMOSA ══════════════════ -->
-<section>
-  <div class="wrap">
-    <span class="sec-label">// contexto geopolítico</span>
-    <h2 class="sec-titulo">formosa<span> · </span><span lang="gn">ñande retã</span></h2>
+  <main>
+    <!-- ═════════ QUIÉN SOY ═════════ -->
+    <section class="sec" aria-labelledby="t-quien">
+      <div class="contenedor">
+        <p class="label">// archivo personal</p>
+        <h2 id="t-quien">quién <em>soy</em></h2>
 
-    <div class="contexto-box">
-      <p class="contexto-cita">
-        "<span class="gua" data-trad="nuestra tierra">Ñande retã</span>:
-        noreste argentino, frontera con Paraguay, tierra guaraní antes
-        de ser provincia argentina. Hoy una de las economías más castigadas
-        del país. Acá la <span class="acento">brecha digital</span> no es metáfora —
-        es la distancia entre tener señal o no,
-        entre poder estudiar online o quedarte afuera."
-      </p>
-      <div class="contexto-data">
-        <div class="dato">
-          <span class="dato-num">26°S</span>
-          <span class="dato-desc">Latitud / Clima extremo</span>
-        </div>
-        <div class="dato">
-          <span class="dato-num">~600k</span>
-          <span class="dato-desc">Habitantes / Provincia</span>
-        </div>
-        <div class="dato">
-          <span class="dato-num">#46</span>
-          <span class="dato-desc">Conectividad Argentina</span>
-        </div>
-        <div class="dato">
-          <span class="dato-num" lang="gn">DIY</span>
-          <span class="dato-desc">Infraestructura propia</span>
-        </div>
-      </div>
-    </div>
+        <div class="quien">
+          <div>
+            <p class="lead">Soy <b>Susan</b>. Vivo en Formosa y me defino TechPunk.</p>
+            <p>
+              Trabajo en gestión y vinculación tecnológica y científica: conecto gente, saberes y
+              herramientas para incluir y achicar la brecha de género. Lo hago para mejorar mi comunidad.
+            </p>
+            <p>
+              Soy referente y organizadora de la Marcha del Orgullo de Formosa. Soy activista feminista
+              y por los derechos humanos, y una ciudadana comprometida.
+            </p>
+            <p>
+              Me inspira el punk en su sentido más auténtico: la autogestión, el DIY y la ética de compartir.
+            </p>
+            <p>
+              Este sitio es mi tarjeta de presentación en el undernet. Acá documento mis proyectos,
+              mis herramientas y mis manifiestos.
+            </p>
+          </div>
 
-    <p style="font-family: 'Crimson Pro', serif; font-size: 1.05rem; color: var(--crema); line-height: 1.9; max-width: 620px;">
-      El guaraní es la lengua que el Estado intenta silenciar en los formularios
-      y que igual resuena en los mercados, en las radios comunitarias,
-      en los mensajes de voz del grupo familiar.
-      <em style="color: var(--verde);">Una lengua que persiste es una lengua que resiste.</em>
-      Como el software libre. Como el punk.
-      <span class="gua" data-trad="la palabra vive / nuestra voz no muere">Ñane ñe'ẽ ndaipóri</span>.
-    </p>
-  </div>
-</section>
-
-<!-- ══════════════════ PROYECTOS ══════════════════ -->
-<section>
-  <div class="wrap">
-    <span class="sec-label">// proyectos activos</span>
-    <h2 class="sec-titulo">en_<span>construcción</span></h2>
-
-    <div class="proyectos-grid">
-      <div class="proyecto-card">
-        <div class="proyecto-tipo">hardware · diy</div>
-        <h3>Consola Pocket</h3>
-        <p>Consola retro con Raspberry Pi Pico y pantalla OLED. Piezas recicladas, código abierto. Para que el juego no sea solo de quien puede pagarlo.</p>
-        <a href="#" class="proyecto-link">→ ver repo</a>
-      </div>
-
-      <div class="proyecto-card">
-        <div class="proyecto-tipo">redes · comunidad</div>
-        <h3>Red Mesh</h3>
-        <p>Red mesh comunitaria con routers viejos y firmware libre. Conectividad autónoma para barrios donde el cable no llega. Anti-censura.</p>
-        <a href="#" class="proyecto-link">→ documentación</a>
-      </div>
-
-      <div class="proyecto-card">
-        <div class="proyecto-tipo">arte · circuitos</div>
-        <h3>Glitch Art</h3>
-        <p>Experimentos de arte generativo con circuit bending. La falla como lenguaje. La distorsión como belleza.</p>
-        <a href="#" class="proyecto-link">→ galería</a>
-      </div>
-
-      <div class="proyecto-card">
-        <div class="proyecto-tipo">música · dj</div>
-        <h3>Archivo de Sets</h3>
-        <p>Sets grabados en fiestas queer y underground de Formosa. House, Afro, Techno experimental. Descarga libre.</p>
-        <a href="#" class="proyecto-link">→ escuchar</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════ DJ SETS ══════════════════ -->
-<section>
-  <div class="wrap">
-    <span class="sec-label">// sesiones recientes</span>
-    <h2 class="sec-titulo">dj_<span>log</span></h2>
-
-    <div class="sets-lista">
-      <div class="set-item">
-        <div>
-          <div class="set-nombre">Fiesta Sudakas · Formosa</div>
-          <div style="font-size:0.65rem; color:#4a5a48; margin-top:3px;">mar 2026 · galpón norte</div>
-        </div>
-        <div class="set-genero">Afro House</div>
-        <div class="set-bpm">
-          <div>128 BPM</div>
-          <div class="bpm-bar"></div>
+          <aside class="panel carnet" aria-label="Ficha personal">
+            <h3>// id_techpunk</h3>
+            <dl>
+              <dt>nombre</dt><dd>Susan</dd>
+              <dt>lugar</dt><dd>Formosa, Argentina</dd>
+              <dt>de día</dt><dd>gestión y vinculación tecnológica y científica</dd>
+              <dt>activismo</dt><dd>feminista y por los derechos humanos</dd>
+              <dt>marcha</dt><dd>referente y organizadora de la Marcha del Orgullo de Formosa</dd>
+              <dt>de noche</dt><dd>música electrónica, sobre todo house</dd>
+              <dt>identidad</dt><dd>queer</dd>
+              <dt>estado</dt><dd>● en línea</dd>
+            </dl>
+          </aside>
         </div>
       </div>
+    </section>
 
-      <div class="set-item">
-        <div>
-          <div class="set-nombre">Queer Rave Resistencia</div>
-          <div style="font-size:0.65rem; color:#4a5a48; margin-top:3px;">feb 2026 · espacio autogestivo</div>
-        </div>
-        <div class="set-genero">Deep House</div>
-        <div class="set-bpm">
-          <div>124 BPM</div>
-          <div class="bpm-bar"></div>
+    <!-- ═════════ MANIFIESTO ═════════ -->
+    <section class="sec" id="manifiesto" aria-labelledby="t-manifiesto">
+      <div class="contenedor">
+        <p class="label">// texto fundacional</p>
+        <h2 id="t-manifiesto">el <em>manifiesto</em></h2>
+
+        <ol class="tesis">
+          <li>
+            <span class="n" aria-hidden="true">01</span>
+            <p>Una tecnología que nos <strong>libera</strong> y no nos controla. Por eso hay que mirarla con ojo crítico.</p>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">02</span>
+            <p><strong>Gestionar con lo que hay</strong>: resolver con astucia y con la sabiduría de haber transitado las calles de New York, Barcelona, Buenos Aires y el sur profundo de Argentina: Río Grande, Ushuaia, Tierra del Fuego.</p>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">03</span>
+            <p>Lo que se aprende, <strong>se comparte</strong>. Todo copyleft, todo compartible.</p>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">04</span>
+            <p>La pista de baile es <strong>refugio</strong>. Bailar también es una forma de estar juntes.</p>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">05</span>
+            <p>Vivir lejos de los centros no es vivir sin ideas. <strong>Desde Formosa también se crea.</strong></p>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">06</span>
+            <p>En una economía neoliberal que nos quiere consumiendo, <strong>crear es resistir</strong>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═════════ CABINA ═════════ -->
+    <section class="sec" aria-label="Música">
+      <div class="contenedor">
+        <div class="panel cabina">
+          <div class="bpm" aria-hidden="true">
+            <span class="num">120–130</span>
+            <small>bpm · acá vive el house</small>
+            <div class="eq">
+              <i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i>
+              <i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i>
+              <i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i>
+              <i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i>
+            </div>
+          </div>
+          <div>
+            <p class="label">// en la cabina</p>
+            <p>
+              De noche paso música electrónica, sobre todo house. Nació en pistas de baile de Chicago,
+              en comunidades negras y queer. Me quedo con eso: una música hecha como refugio.
+            </p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="set-item">
-        <div>
-          <div class="set-nombre">Marcha del Orgullo · Formosa</div>
-          <div style="font-size:0.65rem; color:#4a5a48; margin-top:3px;">nov 2025 · plaza central</div>
-        </div>
-        <div class="set-genero">Electro Punk</div>
-        <div class="set-bpm">
-          <div>135 BPM</div>
-          <div class="bpm-bar"></div>
+    <!-- ═════════ PROYECTOS ═════════ -->
+    <!-- TODO: agregá tu rol en cada proyecto y los links reales cuando los tengas -->
+    <section class="sec" aria-labelledby="t-proyectos">
+      <div class="contenedor">
+        <p class="label">// proyectos</p>
+        <h2 id="t-proyectos">mis <em>proyectos</em></h2>
+        <p class="sec-intro">Dos propuestas que cruzan tecnología, educación y derechos.</p>
+
+        <div class="grid">
+          <article class="panel card">
+            <span class="estado">propuesta</span>
+            <h3>CYBERFEM</h3>
+            <span class="sub">Guardianas del mundo digital</span>
+            <p>Minijuego educativo de ciberseguridad con perspectiva feminista. El personaje FEMBOT propone desafíos sobre contraseñas, phishing, privacidad y violencia digital, sin culpar nunca a quien la sufre. La idea: que la seguridad digital sea un derecho.</p>
+            <a href="#conexion" aria-label="Escribirme para saber más sobre CYBERFEM">saber más →</a>
+          </article>
+
+          <article class="panel card">
+            <span class="estado">propuesta conceptual</span>
+            <h3>CONVIVIR JUGANDO</h3>
+            <span class="sub">Educación Sexual Integral · Formosa</span>
+            <p>Colección de minijuegos educativos de ESI para escuelas y espacios comunitarios de Formosa, con rutas diferenciadas por edad. Acompaña el trabajo docente, no lo reemplaza, y se apoya en la Ley 26.150. Antes de programar el primer prototipo falta la validación pedagógica.</p>
+            <a href="#conexion" aria-label="Escribirme para saber más sobre CONVIVIR JUGANDO">saber más →</a>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="set-item">
-        <div>
-          <div class="set-nombre">Encuentro Piquetero Digital</div>
-          <div style="font-size:0.65rem; color:#4a5a48; margin-top:3px;">oct 2025 · streaming libre</div>
-        </div>
-        <div class="set-genero">Chicago House</div>
-        <div class="set-bpm">
-          <div>130 BPM</div>
-          <div class="bpm-bar"></div>
-        </div>
+    <!-- ═════════ CONEXIÓN ═════════ -->
+    <!-- TODO: poné tus links reales en vez de href="#" -->
+    <section class="sec contacto" id="conexion" aria-labelledby="t-conexion">
+      <div class="contenedor">
+        <p class="label">// canales de señal</p>
+        <h2 id="t-conexion">conexión</h2>
+        <p>Si querés colaborar, mandarme un mensaje cifrado o simplemente decir hola:</p>
+        <a href="#" class="btn">[ enviar señal ]</a>
+        <ul class="redes">
+          <li><a href="#">github</a></li>
+          <li><a href="#">mastodon</a></li>
+          <li><a href="#">signal</a></li>
+          <li><a href="#">email PGP</a></li>
+        </ul>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
+  </main>
 
-<!-- ══════════════════ CONEXIÓN ══════════════════ -->
-<section style="border-bottom: none;">
-  <div class="wrap">
-    <span class="sec-label">// canales de señal</span>
-    <h2 class="sec-titulo">conexión</h2>
-    <p style="font-family: 'Crimson Pro', serif; font-size: 1.1rem; color: var(--crema); max-width: 500px;">
-      Si querés colaborar, organizar algo juntes, mandarme música o simplemente conectar desde otro nodo de resistencia —
-      <span class="gua" data-trad="vení, acercate, estamos">ejú ñande">ejú</span>:
-    </p>
-
-    <div class="conexion-grid">
-      <a href="#" class="conexion-item">
-        <div class="conexion-icon">GH</div>
-        <div>
-          <div>GitHub</div>
-          <div style="font-size:0.65rem; color:#4a5a48;">código abierto</div>
-        </div>
-      </a>
-      <a href="#" class="conexion-item">
-        <div class="conexion-icon">MA</div>
-        <div>
-          <div>Mastodon</div>
-          <div style="font-size:0.65rem; color:#4a5a48;">red federada</div>
-        </div>
-      </a>
-      <a href="#" class="conexion-item">
-        <div class="conexion-icon">SG</div>
-        <div>
-          <div>Signal</div>
-          <div style="font-size:0.65rem; color:#4a5a48;">cifrado de punta</div>
-        </div>
-      </a>
-      <a href="#" class="conexion-item">
-        <div class="conexion-icon">PG</div>
-        <div>
-          <div>Email PGP</div>
-          <div style="font-size:0.65rem; color:#4a5a48;">clave pública</div>
-        </div>
-      </a>
-    </div>
-
-    <a href="#" class="btn">[ enviar señal ]</a>
-  </div>
-</section>
-
-<!-- ══════════════════ FOOTER ══════════════════ -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-firma" aria-hidden="true">TP</div>
-    <div style="text-align: right;">
-      <div class="footer-copy">TechPunk · Formosa · 2026 · Copyleft</div>
-      <div class="footer-copy" style="margin-top: 4px; color: #2a3a28;">todos los circuitos son libres · resistencia digital queer</div>
-      <div class="footer-copy" style="margin-top: 4px; color: rgba(255,204,0,0.2); font-style: italic;" lang="gn">ñane ñe'ẽ · ñande rekove · ñande retã</div>
-    </div>
-  </div>
-</footer>
-
+  <footer>
+    <p>⏣ TechPunk · Formosa · 2026 · Copyleft · todos los circuitos son libres ⏣</p>
+    <p>con ❤️ desde el taller · resistencia digital</p>
+  </footer>
 </body>
 </html>
